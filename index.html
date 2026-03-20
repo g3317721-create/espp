@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>key</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+    color: #e2e8f0;
+}
+
+/* Fundo com efeito glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #6366f1, transparent);
+    top: -200px;
+    left: -200px;
+    filter: blur(120px);
+    z-index: -1;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.title {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.code-box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 20px;
+    overflow-y: auto;
+    max-height: 80vh;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+pre {
+    margin: 0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">📜 Script Key</div>
+
+    <div class="code-box">
+<pre>local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+
+--------------------------------------------------
+-- CONFIG
+--------------------------------------------------
+
+local KeyCorreta = "VIP-GIFT-ASKLDPW-XXXX"
+local DiscordLink = "https://discord.gg/dWzJHjrsJS"
+local SiteLink = "https://g3317721-create.github.io/KEY/"
+
+local Unlocked = false
+
+local Settings = {
+ESP = false,
+Box = false,
+Name = false,
+Skeleton = false,
+FOV = false,
+FOVSize = 120,
+Aimlock = false
+}
+
+--------------------------------------------------
+-- GUI
+--------------------------------------------------
+
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+
+local Open = Instance.new("ImageButton", ScreenGui)
+Open.Size = UDim2.new(0,60,0,60)
+Open.Position = UDim2.new(0,50,0,200)
+Open.Image = "https://cdn.discordapp.com/attachments/1472912279266787348/1484256179734712332/Screenshot_20260317-194152.png?ex=69bd90c9&is=69bc3f49&hm=41cefedd295ac6210bdee897170e3503060353e0a6c75a128f11553bb08dfc5c&"
+Open.Visible = false
+Open.Active = true
+Open.Draggable = true
+
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0,260,0,340)
+Frame.Position = UDim2.new(0.5,-130,0.5,-170)
+Frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Frame.Visible = false
+
+local Close = Instance.new("TextButton", Frame)
+Close.Size = UDim2.new(0,30,0,30)
+Close.Position = UDim2.new(1,-30,0,0)
+Close.Text = "X"
+
+Close.MouseButton1Click:Connect(function()
+Frame.Visible = false
+end)
+
+Open.MouseButton1Click:Connect(function()
+Frame.Visible = not Frame.Visible
+end)
+
+local Layout = Instance.new("UIListLayout", Frame)
+
+local function toggle(name,key)
+local b = Instance.new("TextButton", Frame)
+b.Size = UDim2.new(1,0,0,30)
+b.Text = name.." : OFF"
+
+b.MouseButton1Click:Connect(function()
+Settings[key] = not Settings[key]
+b.Text = name.." : "..(Settings[key] and "ON" or "OFF")
+end)
+end
+
+toggle("ESP","ESP")
+toggle("Box","Box")
+toggle("Name","Name")
+toggle("Skeleton","Skeleton")
+toggle("FOV","FOV")
+toggle("Aimlock","Aimlock")
+
+--------------------------------------------------
+-- FOV
+--------------------------------------------------
+
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Filled = false
+FOVCircle.Thickness = 2
+
+--------------------------------------------------
+-- KEY SYSTEM
+--------------------------------------------------
+
+local KeyFrame = Instance.new("Frame", ScreenGui)
+KeyFrame.Size = UDim2.new(0,300,0,250)
+KeyFrame.Position = UDim2.new(0.5,-150,0.5,-125)
+
+local Box = Instance.new("TextBox", KeyFrame)
+Box.Size = UDim2.new(0.8,0,0,40)
+Box.Position = UDim2.new(0.1,0,0.2,0)
+
+local Btn = Instance.new("TextButton", KeyFrame)
+Btn.Size = UDim2.new(0.6,0,0,30)
+Btn.Position = UDim2.new(0.2,0,0.65,0)
+Btn.Text = "Verificar"
+
+local DiscordBtn = Instance.new("TextButton", KeyFrame)
+DiscordBtn.Size = UDim2.new(0.6,0,0,30)
+DiscordBtn.Position = UDim2.new(0.2,0,0.45,0)
+DiscordBtn.Text = "Discord"
+
+local SiteBtn = Instance.new("TextButton", KeyFrame)
+SiteBtn.Size = UDim2.new(0.6,0,0,30)
+SiteBtn.Position = UDim2.new(0.2,0,0.8,0)
+SiteBtn.Text = "Site"
+
+local Status = Instance.new("TextLabel", KeyFrame)
+Status.Size = UDim2.new(1,0,0,20)
+Status.Position = UDim2.new(0,0,1,-20)
+Status.BackgroundTransparency = 1
+
+local function limpar(str)
+return str:gsub("%s+","")
+end
+
+Btn.MouseButton1Click:Connect(function()
+
+if limpar(Box.Text) == limpar(KeyCorreta) then
+Unlocked = true
+Status.Text = "Key válida!"
+
+task.wait(1)
+KeyFrame:Destroy()
+Open.Visible = true
+else
+Status.Text = "Key inválida!"
+end
+
+end)
+
+DiscordBtn.MouseButton1Click:Connect(function()
+if setclipboard then setclipboard(DiscordLink) end
+end)
+
+SiteBtn.MouseButton1Click:Connect(function()
+if setclipboard then setclipboard(SiteLink) end
+end)
+
+--------------------------------------------------
+-- ESP + SKELETON
+--------------------------------------------------
+
+local ESP = {}
+
+local bones = {
+{"Head","UpperTorso"},
+{"UpperTorso","LowerTorso"},
+{"UpperTorso","LeftUpperArm"},
+{"LeftUpperArm","LeftLowerArm"},
+{"LeftLowerArm","LeftHand"},
+{"UpperTorso","RightUpperArm"},
+{"RightUpperArm","RightLowerArm"},
+{"RightLowerArm","RightHand"},
+{"LowerTorso","LeftUpperLeg"},
+{"LeftUpperLeg","LeftLowerLeg"},
+{"LeftLowerLeg","LeftFoot"},
+{"LowerTorso","RightUpperLeg"},
+{"RightUpperLeg","RightLowerLeg"},
+{"RightLowerLeg","RightFoot"},
+}
+
+local function newLine()
+local l = Drawing.new("Line")
+l.Thickness = 2
+return l
+end
+
+local function newBox()
+local b = Drawing.new("Square")
+b.Filled = false
+b.Thickness = 2
+return b
+end
+
+local function newText()
+local t = Drawing.new("Text")
+t.Size = 13
+t.Center = true
+t.Outline = true
+return t
+end
+
+local function addESP(p)
+if p ~= LocalPlayer then
+local data = {
+box = newBox(),
+text = newText(),
+lines = {}
+}
+
+for i=1,#bones do
+table.insert(data.lines,newLine())
+end
+
+ESP[p] = data
+end
+end
+
+for _,p in pairs(Players:GetPlayers()) do addESP(p) end
+Players.PlayerAdded:Connect(addESP)
+
+local function getClosest()
+local closest, dist = nil, math.huge
+local center = Vector2.new(Camera.ViewportSize.X/2, Camera.ViewportSize.Y/2)
+
+for p,_ in pairs(ESP) do
+local char = p.Character
+local hrp = char and char:FindFirstChild("HumanoidRootPart")
+
+if char and hrp then
+local pos,vis = Camera:WorldToViewportPoint(hrp.Position)
+
+if vis then
+local mag = (Vector2.new(pos.X,pos.Y) - center).Magnitude
+if mag < Settings.FOVSize and mag < dist then
+dist = mag
+closest = hrp
+end
+end
+end
+end
+
+return closest
+end
+
+RunService.RenderStepped:Connect(function()
+
+local center = Vector2.new(Camera.ViewportSize.X/2, Camera.ViewportSize.Y/2)
+FOVCircle.Position = center
+FOVCircle.Radius = Settings.FOVSize
+FOVCircle.Visible = Settings.FOV and Unlocked
+
+for p,data in pairs(ESP) do
+local char = p.Character
+local hrp = char and char:FindFirstChild("HumanoidRootPart")
+
+if Unlocked and Settings.ESP and char and hrp then
+local pos,vis = Camera:WorldToViewportPoint(hrp.Position)
+
+if vis then
+local size = 2000/((Camera.CFrame.Position - hrp.Position).Magnitude)
+
+data.box.Visible = Settings.Box
+data.text.Visible = Settings.Name
+
+data.box.Size = Vector2.new(size,size*1.5)
+data.box.Position = Vector2.new(pos.X-size/2,pos.Y-size)
+
+data.text.Text = p.Name
+data.text.Position = Vector2.new(pos.X,pos.Y-25)
+
+-- SKELETON
+if Settings.Skeleton then
+for i,b in pairs(bones) do
+local p1 = char:FindFirstChild(b[1])
+local p2 = char:FindFirstChild(b[2])
+
+if p1 and p2 then
+local v1,on1 = Camera:WorldToViewportPoint(p1.Position)
+local v2,on2 = Camera:WorldToViewportPoint(p2.Position)
+
+local line = data.lines[i]
+
+if on1 and on2 then
+line.From = Vector2.new(v1.X,v1.Y)
+line.To = Vector2.new(v2.X,v2.Y)
+line.Visible = true
+else
+line.Visible = false
+end
+end
+end
+else
+for _,l in pairs(data.lines) do l.Visible = false end
+end
+
+else
+data.box.Visible = false
+data.text.Visible = false
+for _,l in pairs(data.lines) do l.Visible = false end
+end
+else
+data.box.Visible = false
+data.text.Visible = false
+for _,l in pairs(data.lines) do l.Visible = false end
+end
+end
+
+-- AIMLOCK
+if Unlocked and Settings.Aimlock and Settings.FOV then
+local t = getClosest()
+if t then
+Camera.CFrame = CFrame.new(Camera.CFrame.Position, t.Position)
+end
+end
+
+end)
+</pre>
+    </div>
+</div>
+
+</body>
+</html>
